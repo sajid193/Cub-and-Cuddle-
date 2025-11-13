@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Cub & Cuddle Recharge</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#FFCEDF;
+  --accent:#E2136E;
+  --babyblue:#B3E5FC;
+  --muted:#6b7280;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 8px 24px rgba(0,0,0,0.08);
+  --transition:.3s ease;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:"Inter",sans-serif;background:#f9f9f9;color:#111;}
+
+.container{max-width:1100px;margin:28px auto;padding:20px;}
+
+header{
+  display:flex; gap:16px; align-items:center; justify-content:space-between;
+  padding:16px 12px;
+  border-radius:14px;
+  background:linear-gradient(90deg,var(--pink),var(--babyblue));
+  box-shadow:0 8px 30px rgba(0,0,0,0.08);
+}
+.header-left{display:flex; align-items:center; gap:16px;}
+.logo-img{width:70px;height:70px;border-radius:14px;object-fit:cover;background:#1e1919;padding:6px;transition:transform var(--transition);}
+.logo-img:hover{transform:rotate(-5deg);}
+.brand-title{font-family:'Fredoka One',cursive;color:#e6852a;font-size:22px}
+.brand-sub{color:#000000e6;font-size:14px;margin-top:4px}
+.header-right{text-align:right; color:#024334; font-weight:700; font-size:14px; line-height:1.3;}
+
+.main{display:grid;grid-template-columns:1fr 420px;gap:28px;margin-top:22px;}
+@media(max-width:920px){.main{grid-template-columns:1fr}.right{order:2}.left{order:1}}
+
+.card{
+  background:var(--card);
+  border-radius:var(--radius);
+  padding:20px;
+  box-shadow:var(--shadow);
+  transition:transform var(--transition), box-shadow var(--transition);
+}
+.card:hover{transform:translateY(-4px); box-shadow:0 12px 36px rgba(0,0,0,0.12);}
+h2{margin:0;color:var(--accent);font-family:'Fredoka One',cursive}
+p.lead{color:var(--muted);margin-top:10px; line-height:1.5;}
+
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:16px;
+  margin-top:16px;
+  max-height:600px;
+  overflow-y:auto;
+  padding-right:8px;
+}
+
+.prod{
+  border-radius:12px;
+  overflow:hidden;
+  background:#fff;
+  border:1px solid #f0f0f3;
+  padding:10px;
+  text-align:center;
+  transition:transform var(--transition), box-shadow var(--transition);
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.prod:hover{transform:translateY(-5px); box-shadow:0 10px 20px rgba(0,0,0,0.12);}
+.prod img{width:100%;height:160px;object-fit:cover;border-radius:10px;margin-bottom:8px;}
+.prod .name{font-weight:600;color:#222;font-size:15px;margin-bottom:4px;}
+.prod .price{color:var(--accent);font-weight:700;margin-bottom:6px;}
+
+.quantity{display:flex; justify-content:center; align-items:center; gap:6px; margin-bottom:8px;}
+.quantity input{width:50px; text-align:center; border:1px solid #e6e9ef; border-radius:6px; padding:4px; font-size:14px;}
+
+.btn, .add-cart{
+  background:var(--accent);
+  color:#fff;
+  padding:8px;
+  border-radius:10px;
+  border:0;
+  cursor:pointer;
+  font-weight:700;
+  width:100%;
+  transition:background var(--transition);
+}
+.btn:hover, .add-cart:hover{background:#c40e5c;}
+
+label{display:block;margin-top:12px;font-weight:600;color:#333;}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #e6e9ef;margin-top:6px;font-size:14px;transition:border var(--transition);}
+input:focus, select:focus{border-color:var(--accent); outline:none;}
+.primary{background:var(--accent);color:#fff;padding:14px;border:0;border-radius:10px;margin-top:16px;cursor:pointer;font-weight:700;width:100%;transition:background var(--transition);}
+.primary:hover{background:#c40e5c;}
+
+.wallets{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.wallet{background:#fff;padding:12px;border-radius:10px;border:1px dashed #fdeaf2;min-width:170px;transition:transform var(--transition); cursor:pointer; display:flex; align-items:center; gap:6px;}
+.wallet:hover{transform:scale(1.03);}
+.wallet strong{display:block;color:#222;font-size:14px;}
+
+footer{text-align:center;margin-top:40px;padding:24px 16px;color:#19d1c8;background:linear-gradient(90deg,#ffb6c1,#b3e5fc);}
+footer a{color:#000000;text-decoration:none;font-weight:600;margin:0 8px}
+footer .social a:hover{text-decoration:underline}
+.address{font-weight:700;font-size:15px;margin-top:8px;line-height:1.5;}
+.owner{font-weight:800;font-size:16px;margin-top:4px;color:#010101;}
+
+.cart-container{margin-top:14px;border:1px solid #fdeaf2;border-radius:12px;padding:10px; background:#fff;}
+.cart-item{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;padding:6px;border-bottom:1px dashed #fdeaf2;}
+.cart-item:last-child{border-bottom:none;}
+.cart-item span{font-size:14px;}
+.cart-item input[type="number"]{width:50px; text-align:center; border:1px solid #e6e9ef; border-radius:6px; padding:4px; margin:0 4px;}
+.remove-btn{background:#E2136E;color:#fff;border:0;padding:4px 8px;border-radius:6px;cursor:pointer;font-size:12px;}
+.total-price{margin-top:8px;font-weight:700;color:var(--accent);}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<div class="header-left">
+  <img src="logo.jpg" alt="Cub & Cuddle" class="logo-img">
+  <div>
+    <div class="brand-title">Cub & Cuddle</div>
+    <div class="brand-sub">Snuggles Made Stylish</div>
+  </div>
+</div>
+<div class="header-right">CEO & Co-Founder<br>SANIA AKTER</div>
+</header>
+
+<div class="main">
+<div class="left">
+  <div class="card">
+    <h2>Adorable Clothes for Little Ones</h2>
+    <p class="lead">Comfortable, safe, and stylish clothes for babies & kids — made with love.</p>
+    <div class="products">
+      <!-- Products -->
+      <div class="prod">
+        <img src="https://via.placeholder.com/400x300.png?text=Yellow+Baby+T-shirt" alt="">
+        <div class="name">Yellow Baby T-shirt</div>
+        <div class="price">350</div>
+        <div class="quantity"><label>Qty:</label><input type="number" value="1" min="1"></div>
+        <button class="add-cart">Add to Cart</button>
+      </div>
+      <div class="prod">
+        <img src="https://via.placeholder.com/400x300.png?text=Blue+Cotton+Sweater" alt="">
+        <div class="name">Blue Cotton Sweater</div>
+        <div class="price">450</div>
+        <div class="quantity"><label>Qty:</label><input type="number" value="1" min="1"></div>
+        <button class="add-cart">Add to Cart</button>
+      </div>
+      <div class="prod">
+        <img src="https://via.placeholder.com/400x300.png?text=Unisex+Set" alt="">
+        <div class="name">Unisex Clothing Set</div>
+        <div class="price">650</div>
+        <div class="quantity"><label>Qty:</label><input type="number" value="1" min="1"></div>
+        <button class="add-cart">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="right">
+  <div class="card">
+    <h2>Place Your Order</h2>
+    <div class="wallets">
+      <label class="wallet"><input type="radio" name="wallet" value="bKash" onchange="selectWallet(this.value)"> <strong>bKash</strong> 01328397540</label>
+      <label class="wallet"><input type="radio" name="wallet" value="Nagad" onchange="selectWallet(this.value)"> <strong>Nagad</strong> 01328397540</label>
+      <label class="wallet"><input type="radio" name="wallet" value="Upay" onchange="selectWallet(this.value)"> <strong>Upay</strong> 01328397540</label>
+      <label class="wallet"><input type="radio" name="wallet" value="Rocket" onchange="selectWallet(this.value)"> <strong>Rocket</strong> 013283975401</label>
+      <label class="wallet"><input type="radio" name="wallet" value="COD" onchange="selectWallet(this.value)"> <strong>Cash on Delivery (COD)</strong> Pay on delivery</label>
+    </div>
+
+    <div class="cart-container" id="cartContainer">
+      <strong>Cart Items:</strong>
+      <div id="cartItems"></div>
+      <div class="total-price" id="totalPrice">Total: ৳0</div>
+    </div>
+
+    <form onsubmit="return sendMail(event)">
+      <label>আপনার নাম</label>
+      <input type="text" id="name" required>
+      <label>ফোন নাম্বার</label>
+      <input type="text" id="phone" required>
+      <label>পছন্দকৃত পণ্য</label>
+      <input type="text" id="product" required readonly>
+      <div id="txnDiv">
+        <label id="txnLabel">Txn ID</label>
+        <input type="text" id="txn" required>
+      </div>
+      <button class="primary">Send Order via Email</button>
+    </form>
+  </div>
+</div>
+</div>
+
+<footer>
+<div class="social">
+  <a href="https://www.facebook.com/share/1AWYMa3Wpk/" target="_blank">🌐 Facebook</a> |
+  <a href="https://www.instagram.com/cub_cuddle" target="_blank">📸 Instagram</a>
+</div>
+<div class="address">📍 Kamarjuri, Tongi, Gazipur, Dhaka-1700, Bangladesh</div>
+<div class="owner">👤 MD SOHAN MONDAL</div>
+<div style="margin-top:10px;">© 2025 Cub & Cuddle. All rights reserved.</div>
+</footer>
+</div>
+
+<script>
+let cart = [];
+let selectedWallet = '';
+
+function updateCart(){
+  const cartItems = document.getElementById('cartItems');
+  const totalPriceElem = document.getElementById('totalPrice');
+  const formProduct = document.getElementById('product');
+
+  cartItems.innerHTML = '';
+  let total = 0;
+  cart.forEach((item,index)=>{
+    const div = document.createElement('div');
+    div.className = 'cart-item';
+    div.innerHTML = `
+      <span>${item.name} - ৳${item.price} x </span>
+      <input type="number" min="1" value="${item.qty}" data-index="${index}" class="cart-qty">
+      <span> = ৳${item.price * item.qty}</span>
+      <button class="remove-btn" data-index="${index}">Remove</button>
+    `;
+    cartItems.appendChild(div);
+    total += item.price * item.qty;
+  });
+
+  totalPriceElem.innerText = `Total: ৳${total}`;
+  formProduct.value = cart.map(item=>`${item.name} (Qty: ${item.qty})`).join('; ');
+
+  document.querySelectorAll('.remove-btn').forEach(btn=>{
+    btn.addEventListener('click', function(){
+      const idx = this.dataset.index;
+      cart.splice(idx,1);
+      updateCart();
+    });
+  });
+
+  document.querySelectorAll('.cart-qty').forEach(input=>{
+    input.addEventListener('input', function(){
+      const idx = this.dataset.index;
+      let val = parseInt(this.value);
+      if(val < 1) val = 1;
+      this.value = val;
+      cart[idx].qty = val;
+      updateCart();
+    });
+  });
+}
+
+document.querySelectorAll('.add-cart').forEach(btn=>{
+  btn.addEventListener('click', function(){
+    const prod = this.closest('.prod');
+    const name = prod.querySelector('.name').innerText;
+    const price = parseInt(prod.querySelector('.price').innerText);
+    const qty = parseInt(prod.querySelector('input[type="number"]').value);
+
+    const existing = cart.find(item=>item.name===name);
+    if(existing){
+      existing.qty += qty;
+    } else {
+      cart.push({name, price, qty});
+    }
+    updateCart();
+  });
+});
+
+function selectWallet(wallet){
+  selectedWallet = wallet;
+  const txnDiv = document.getElementById('txnDiv');
+  const txnField = document.getElementById('txn');
+  if(wallet === 'COD'){
+    txnField.value = '';
+    txnField.required = false;
+    txnDiv.style.display = 'none';
+  } else {
+    txnField.required = true;
+    txnDiv.style.display = 'block';
+  }
+}
+
+function sendMail(e){
+  e.preventDefault();
+  if(!selectedWallet){ alert("Please select a payment method!"); return; }
+  const name=document.getElementById('name').value;
+  const phone=document.getElementById('phone').value;
+  const product=document.getElementById('product').value;
+  const txn=document.getElementById('txn').value;
+
+  if(!product){ alert("Please add at least one product to cart."); return; }
+
+  let paymentInfo = selectedWallet;
+  if(selectedWallet !== 'COD') paymentInfo += ` (Txn ID: ${txn})`;
+
+  const subject=encodeURIComponent("New Order from Cub & Cuddle");
+  const body=encodeURIComponent(`Name: ${name}\nPhone: ${phone}\nProduct(s): ${product}\nPayment: ${paymentInfo}`);
+  window.location.href=`mailto:cubcuddle99@gmail.com?subject=${subject}&body=${body}`;
+}
+</script>
+</body>
+</html>
